@@ -131,3 +131,9 @@ Escolha conforme a sua necessidade:
 | **Incrementar versão (`SEMVER`) e sincronizar manifests mobile** | `node .agents/skills/specsfy-specialist-versioning/scripts/semver.mjs bump minor --project .` |
 | **Abrir TUI / CLI Specsfy já conectado ao catálogo mobile** | `node .specsfy/run-specsfy.mjs` (ou `node .specsfy/run-specsfy.mjs skills list`) |
 | **Preparar build de loja (`.aab`/`.ipa`) e Staged Rollout** | `Use $specsfy-specialist-mobile-deploy para preparar o release` |
+
+---
+
+## 🙏 Créditos e Referências
+
+- **[PromovaWeb Docs — Specsfy](https://promovaweb.com/docs/specsfy/)** — Base metodológica e documentação original do **Specsfy** que serviu de inspiração e ponto de partida para esta adaptação voltada ao ecossistema Mobile no Google Antigravity.
