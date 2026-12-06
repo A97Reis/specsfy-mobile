@@ -41,8 +41,8 @@ for (const folder of ["inbox", "backlog", "draft", "defined", "planned", "in-pro
   await mkdir(join(targetProject, "specs", folder), { recursive: true });
 }
 
-// 2. Copiar .specsfy/Spec.md, catalog.json, skills-lock.json, examples e templates
-for (const file of ["Spec.md", "catalog.json", "skills-lock.json"]) {
+// 2. Copiar .specsfy/Spec.md, catalog.json, skills-lock.json, run-specsfy.mjs, examples e templates
+for (const file of ["Spec.md", "catalog.json", "skills-lock.json", "run-specsfy.mjs"]) {
   const src = join(root, ".specsfy", file);
   const dest = join(targetProject, ".specsfy", file);
   if (existsSync(src) && (forceFlag || !existsSync(dest))) {
@@ -97,6 +97,8 @@ const selectedSpecialists = new Set([
   "specsfy-specialist-ui-design",
   "specsfy-specialist-ux-design",
   "specsfy-specialist-mobile-accessibility",
+  "specsfy-specialist-mobile-security",
+  "specsfy-specialist-mobile-performance",
   "specsfy-specialist-versioning",
   "specsfy-specialist-software-architecture",
   "specsfy-specialist-domain-modeling",

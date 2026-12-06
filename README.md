@@ -128,4 +128,5 @@ Escolha conforme a sua necessidade:
 | **Registrar regra permanente do projeto** | `Use $specsfy-aux-rules: toda lista deve suportar Pull-to-Refresh e Skeleton loading` |
 | **Fazer Code Review de uma branch ou PR** | `Revise as alterações atuais com $specsfy-specialist-code-review` |
 | **Incrementar versão (`SEMVER`) e sincronizar manifests mobile** | `node .agents/skills/specsfy-specialist-versioning/scripts/semver.mjs bump minor --project .` |
+| **Abrir TUI / CLI Specsfy já conectado ao catálogo mobile** | `node .specsfy/run-specsfy.mjs` (ou `node .specsfy/run-specsfy.mjs skills list`) |
 | **Preparar build de loja (`.aab`/`.ipa`) e Staged Rollout** | `Use $specsfy-specialist-mobile-deploy para preparar o release` |

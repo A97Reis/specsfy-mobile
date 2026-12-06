@@ -156,6 +156,26 @@
       }
     },
     {
+      "name": "specsfy-specialist-mobile-security",
+      "description": "Segurança Mobile (OWASP MASVS): Keychain/Keystore, Biometria com CryptoObject, PKCE, TLS/Certificate Pinning e proteção R8.",
+      "category": "security",
+      "tags": ["security", "owasp", "masvs", "keychain", "keystore", "biometrics", "mobile"],
+      "detect": {
+        "files": [],
+        "dependencies": []
+      }
+    },
+    {
+      "name": "specsfy-specialist-mobile-performance",
+      "description": "Performance Mobile: Cold Start (TTID), 60/120 fps, Baseline Profiles, memória, bateria e otimização de listas/imagens.",
+      "category": "quality",
+      "tags": ["performance", "fps", "startup", "baseline-profile", "memory", "mobile"],
+      "detect": {
+        "files": [],
+        "dependencies": []
+      }
+    },
+    {
       "name": "specsfy-specialist-versioning",
       "description": "Versionamento Mobile: SEMVER na raiz sincronizado com versionCode/versionName (Android), build/version (iOS) e app.json.",
       "category": "operations",

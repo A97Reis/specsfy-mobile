@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specsfy - Especialista - Performance Mobile"
+  short_description: "Performance mobile: Cold Start, 60/120 fps, memória, bateria e Baseline Profiles"
+  default_prompt: "Use $specsfy-specialist-mobile-performance para orientar esta tarefa com padrões e validação especializados."

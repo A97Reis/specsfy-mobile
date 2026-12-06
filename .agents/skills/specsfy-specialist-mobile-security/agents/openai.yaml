@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specsfy - Especialista - Segurança Mobile"
+  short_description: "Segurança mobile (OWASP MASVS), Keychain/Keystore, PKCE, TLS e proteção de binário"
+  default_prompt: "Use $specsfy-specialist-mobile-security para orientar esta tarefa com padrões e validação especializados."

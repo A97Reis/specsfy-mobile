@@ -14,7 +14,10 @@ Detecte manifests e arquivos antes de carregar:
 - bancos locais e `[MIGRATION]` → `specsfy-specialist-mobile-persistence`;
 - telas e fluxos visuais → `specsfy-specialist-design-system`,
   `specsfy-specialist-ui-design`, `specsfy-specialist-ux-design` e
-  `specsfy-specialist-mobile-accessibility`.
+  `specsfy-specialist-mobile-accessibility`;
+- segurança, biometria, tokens ou metas de fluidez →
+  `specsfy-specialist-mobile-security` e
+  `specsfy-specialist-mobile-performance`.
 
 No Antigravity, em projetos Android e CMP, combine também com `compose-preview`
 (`android preview render`), `android-device-hub` e `android-cli` (`android layout`,

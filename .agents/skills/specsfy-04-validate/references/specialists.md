@@ -4,6 +4,8 @@ Selecione pela superfície de risco da entrega mobile:
 
 - **dados, RLS e sincronização offline**: `specsfy-specialist-supabase`,
   `specsfy-specialist-firebase` ou `specsfy-specialist-mobile-persistence`;
+- **segurança e performance mobile**: `specsfy-specialist-mobile-security` e
+  `specsfy-specialist-mobile-performance`;
 - **arquitetura e domínio**: `specsfy-specialist-software-architecture` ou
   `specsfy-specialist-domain-modeling`;
 - **experiência e acessibilidade mobile**: `specsfy-specialist-design-system`,

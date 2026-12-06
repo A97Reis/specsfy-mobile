@@ -86,6 +86,7 @@ description: Diagnosticar bugs, regressões, falhas intermitentes, ANRs, crashes
 - `$specsfy-specialist-technical-research` confirma comportamento externo,
   errata ou compatibilidade quando a causa depende de documentação primária.
 - `$specsfy-specialist-firebase` para investigar stack traces, ANRs e breadcrumbs no Crashlytics.
+- `$specsfy-specialist-mobile-performance` quando a investigação revelar gargalo estrutural de Cold Start, recomposições ou frame drops que exija otimização em Release.
 - `$specsfy-specialist-code-review` para revisar a correção e o teste de
   regressão antes do merge.
 
