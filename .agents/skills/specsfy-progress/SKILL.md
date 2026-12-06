@@ -60,6 +60,7 @@ paralelo.
 | uma única spec | `node .agents/skills/specsfy-progress/scripts/progress.mjs . --slug <slug>` |
 | custo de contexto de uma spec | `node .agents/skills/specsfy-progress/scripts/analyze_context.mjs specs/<estado>/<NNNN>-<slug>/spec.md --json` |
 | contexto persistente | `node .agents/skills/specsfy-setup/scripts/monitor_context.mjs --project . --check` |
+| convergência código ↔ spec | `node .agents/skills/specsfy-progress/scripts/check_convergence.mjs .` |
 | documentação técnica | `node .agents/skills/specsfy-documentator/scripts/build_documentation.mjs --project . --check` |
 
 - `PENDING` no monitor de contexto é blocker da entrega: anuncie o handoff

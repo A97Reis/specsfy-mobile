@@ -81,6 +81,7 @@ function classify(path, binary) {
   if (name === "data-model.md") return "Dados";
   if (name === "quickstart.md") return "Guia";
   if (path.split(sep).includes("contracts")) return "Contrato";
+  if (path.split(sep).includes("checklists")) return "Checklist";
   return "Artefato";
 }
 

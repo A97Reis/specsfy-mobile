@@ -139,7 +139,10 @@ Registre o resultado sem alterar requisitos por conta própria:
 3. em `NOT READY`, defina `Definition Gate: Failed`, `Plan Gate: Pending`,
    `Delivery Gate: Pending` e mantenha `Status: Draft`;
 4. quando o gate passar, execute novamente
-   `validate_spec.mjs specs/<estado>/<NNNN>-<slug>/spec.md` sem `--allow-draft`;
+   `validate_spec.mjs specs/<estado>/<NNNN>-<slug>/spec.md` sem `--allow-draft`
+   e faça a auditoria cruzada com
+   `node .agents/skills/specsfy-04-validate/scripts/analyze_consistency.mjs specs/<estado>/<NNNN>-<slug>/spec.md`,
+   conferindo também os itens aplicáveis de [references/mobile-requirements-checklist.md](references/mobile-requirements-checklist.md);
 5. relate o resultado no chat.
 
 Quando o Definition Gate passar, execute `specsfy transition <id> defined`.
