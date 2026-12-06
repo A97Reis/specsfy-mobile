@@ -6,7 +6,7 @@ Este documento define a finalidade, o público, os limites e as capacidades do a
 
 ## 1. Identificação do Aplicativo
 
-- **Nome do Projeto**: Specsfy Mobile
+- **Nome do Projeto**: [Nome do Aplicativo]
 - **Stack Base**: {{STACK_LABEL}}
 - **Diretriz Técnica**: {{STACK_GUIDANCE}}
 
