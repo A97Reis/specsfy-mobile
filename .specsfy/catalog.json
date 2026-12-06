@@ -7,7 +7,7 @@
       "category": "mobile",
       "tags": ["android", "kotlin", "compose", "material3", "mobile"],
       "detect": {
-        "files": ["build.gradle.kts", "build.gradle", "AndroidManifest.xml", "src/main/AndroidManifest.xml"],
+        "files": ["build.gradle.kts", "build.gradle", "app/build.gradle.kts", "app/build.gradle", "AndroidManifest.xml", "src/main/AndroidManifest.xml", "app/src/main/AndroidManifest.xml"],
         "dependencies": ["androidx.compose.ui:ui", "androidx.core:core-ktx", "com.android.application"]
       }
     },
@@ -17,7 +17,7 @@
       "category": "mobile",
       "tags": ["ios", "swift", "swiftui", "apple", "mobile"],
       "detect": {
-        "files": ["Package.swift", "Podfile", "Info.plist"],
+        "files": ["Package.swift", "Podfile", "Info.plist", "ios/Podfile", "ios/App/App/Info.plist", "iosApp/iosApp/Info.plist", "ios/Runner/Info.plist"],
         "dependencies": []
       }
     },
@@ -57,7 +57,7 @@
       "category": "mobile",
       "tags": ["kmp", "kotlin", "multiplatform", "mobile"],
       "detect": {
-        "files": ["src/commonMain", "src/androidMain", "src/iosMain"],
+        "files": ["src/commonMain", "src/androidMain", "src/iosMain", "composeApp/src/commonMain", "shared/src/commonMain"],
         "dependencies": ["org.jetbrains.kotlin.multiplatform", "kotlinMultiplatform"]
       }
     },
@@ -68,7 +68,7 @@
       "tags": ["cmp", "compose", "multiplatform", "kotlin", "mobile"],
       "requires": ["specsfy-specialist-kmp"],
       "detect": {
-        "files": ["src/commonMain/composeResources"],
+        "files": ["src/commonMain/composeResources", "composeApp/src/commonMain/composeResources"],
         "dependencies": ["org.jetbrains.compose", "composeMultiplatform"]
       }
     },
