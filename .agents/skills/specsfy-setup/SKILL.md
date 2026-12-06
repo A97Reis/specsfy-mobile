@@ -71,7 +71,8 @@ em paralelo; as etapas dependem do resultado da anterior.
    `.specify/memory/constitution.md` existir, leia
    [a compatibilidade com GitHub Spec Kit](references/github-spec-kit.md).
 4. **Diagnosticar o ambiente.** Execute `specsfy doctor --project <raiz>` e
-   corrija cada requisito ausente (Node.js, Git, npm, acesso ao projeto e
+   `node .agents/skills/specsfy-setup/scripts/doctor-mobile.mjs --project <raiz>` e
+   corrija cada requisito ausente (Node.js, Git, npm, JDK/Gradle, Flutter SDK,
    `npx`) antes de continuar.
 5. **Reconciliar o contexto.** Execute
    `node .agents/skills/specsfy-setup/scripts/setup_context.mjs --project <raiz>`.

@@ -121,10 +121,63 @@ for (const pubPath of files.filter((f) => f.endsWith("pubspec.yaml"))) {
   }
 }
 
-// Gradle (libs.versions.toml ou build.gradle)
+// Gradle Version Catalog (libs.versions.toml) e build.gradle(.kts)
 for (const gradlePath of files.filter((f) => f.endsWith("libs.versions.toml") || f.endsWith("build.gradle.kts") || f.endsWith("build.gradle"))) {
   const rel = relative(project, gradlePath).replaceAll("\\", "/");
-  packagesList.push(["gradle", rel.split("/").pop(), "local", "Configuração/Dependência Gradle", rel]);
+  if (gradlePath.endsWith("libs.versions.toml")) {
+    const content = await text(gradlePath);
+    const versions = {};
+    let section = "";
+    for (const rawLine of content.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) continue;
+      const secMatch = /^\[([a-zA-Z0-9_-]+)\]$/.exec(line);
+      if (secMatch) { section = secMatch[1]; continue; }
+      if (section === "versions") {
+        const vm = /^([a-zA-Z0-9_.-]+)\s*=\s*["']([^"']+)["']/.exec(line);
+        if (vm) versions[vm[1]] = vm[2];
+      } else if (section === "libraries") {
+        const lm = /^([a-zA-Z0-9_.-]+)\s*=\s*\{([^}]+)\}/.exec(line);
+        if (lm) {
+          const props = lm[2];
+          const mod = /(?:module|group)\s*=\s*["']([^"']+)["']/.exec(props)?.[1];
+          const name = /name\s*=\s*["']([^"']+)["']/.exec(props)?.[1];
+          const vRef = /version\.ref\s*=\s*["']([^"']+)["']/.exec(props)?.[1];
+          const vLit = /version\s*=\s*["']([^"']+)["']/.exec(props)?.[1];
+          const coord = mod && name && !mod.includes(":") ? `${mod}:${name}` : (mod || lm[1]);
+          const ver = (vRef && versions[vRef]) || vLit || "catalog";
+          packagesList.push(["gradle", coord, ver, `Biblioteca Gradle (${lm[1]})`, rel]);
+        }
+      } else if (section === "plugins") {
+        const pm = /^([a-zA-Z0-9_.-]+)\s*=\s*\{([^}]+)\}/.exec(line);
+        if (pm) {
+          const id = /id\s*=\s*["']([^"']+)["']/.exec(pm[2])?.[1] || pm[1];
+          const vRef = /version\.ref\s*=\s*["']([^"']+)["']/.exec(pm[2])?.[1];
+          const vLit = /version\s*=\s*["']([^"']+)["']/.exec(pm[2])?.[1];
+          const ver = (vRef && versions[vRef]) || vLit || "plugin";
+          packagesList.push(["gradle-plugin", id, ver, `Plugin Gradle (${pm[1]})`, rel]);
+        }
+      }
+    }
+  } else {
+    packagesList.push(["gradle", rel.split("/").pop(), "local", "Configuração/Módulo Gradle", rel]);
+  }
+}
+
+// iOS (Package.swift / Podfile)
+for (const iosPath of files.filter((f) => f.endsWith("Package.swift") || f.endsWith("Podfile"))) {
+  const rel = relative(project, iosPath).replaceAll("\\", "/");
+  const content = await text(iosPath);
+  if (iosPath.endsWith("Podfile")) {
+    for (const m of content.matchAll(/^\s*pod\s+['"]([^'"]+)['"](?:\s*,\s*['"]([^'"]+)['"])?/gm)) {
+      packagesList.push(["cocoapods", m[1], m[2] || "any", "Pod iOS", rel]);
+    }
+  } else {
+    for (const m of content.matchAll(/\.package\(\s*(?:name:\s*"([^"]+)",\s*)?url:\s*"([^"]+)"[^)]*\)/g)) {
+      const name = m[1] || m[2].split("/").pop()?.replace(/\.git$/, "") || "spm-package";
+      packagesList.push(["spm", name, "spm", `Swift Package (${m[2]})`, rel]);
+    }
+  }
 }
 
 const docsDir = join(project, "docs");

@@ -43,7 +43,8 @@ Antes de formular qualquer pergunta, leia e aplique o
    `git -C <raiz> rev-parse --show-superproject-working-tree`. Saída não vazia
    acrescenta somente essa raiz pai à busca; outros pais ficam fora.
 2. **Localizar as fontes.** Procure `MVP.md` e `BRAND.md` como arquivos
-   regulares na raiz do consumidor e, só se ausentes e a raiz for submódulo,
+   regulares na raiz do consumidor (caso o projeto ainda não tenha `MVP.md`,
+   ofereça gerar a partir do modelo mobile `.specsfy/templates/MVP-Mobile.md`) e, só se ausentes e a raiz for submódulo,
    no superprojeto. O arquivo local tem prioridade. Essas leituras podem ser
    feitas em paralelo. `MVP.md` é contexto declarado e não substitui o que a
    pessoa disser. `BRAND.md` mantém linguagem, público, proposta e limites de

@@ -12,7 +12,7 @@
  */
 
 import { existsSync } from "node:fs";
-import { rename, readFile, writeFile } from "node:fs/promises";
+import { readdir, rename, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import process from "node:process";
 
@@ -99,6 +99,28 @@ async function syncMobileManifests(project, version) {
         synced.push(rel);
       }
     }
+  }
+
+  for (const iosDirRel of ["", "ios", "iosApp", "ios/App"]) {
+    const dir = join(project, iosDirRel);
+    if (!existsSync(dir)) continue;
+    try {
+      for (const entry of await readdir(dir, { withFileTypes: true })) {
+        if (entry.isDirectory() && entry.name.endsWith(".xcodeproj")) {
+          const pbxPath = join(dir, entry.name, "project.pbxproj");
+          if (existsSync(pbxPath)) {
+            const original = await readFile(pbxPath, "utf8");
+            const updated = original
+              .replace(/(MARKETING_VERSION\s*=\s*)[^;]+;/g, `$1${version};`)
+              .replace(/(CURRENT_PROJECT_VERSION\s*=\s*)[^;]+;/g, `$1${buildNumber};`);
+            if (updated !== original) {
+              await writeFile(pbxPath, updated, "utf8");
+              synced.push(join(iosDirRel, entry.name, "project.pbxproj").replaceAll("\\", "/"));
+            }
+          }
+        }
+      }
+    } catch {}
   }
 
   const pubspecFile = join(project, "pubspec.yaml");

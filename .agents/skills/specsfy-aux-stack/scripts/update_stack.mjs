@@ -47,6 +47,25 @@ for (const directory of await manifestRoots(project)) {
     }
   }
 
+  // 1.1. Gradle Version Catalog (gradle/libs.versions.toml)
+  const tomlPath = join(directory, "gradle", "libs.versions.toml");
+  if (existsSync(tomlPath)) {
+    const toml = await text(tomlPath);
+    const tomlSrc = `\`${prefix}gradle/libs.versions.toml\``;
+    if (/com\.android\.application|com\.android\.library/.test(toml)) add("Plataforma Mobile", "Android Nativo", tomlSrc);
+    if (/org\.jetbrains\.kotlin\.multiplatform/.test(toml)) add("Multiplataforma", "Kotlin Multiplatform (KMP)", tomlSrc);
+    if (/org\.jetbrains\.compose/.test(toml)) add("Interface", "Jetpack Compose / CMP", tomlSrc);
+    if (/androidx\.compose|compose-bom/.test(toml)) add("Interface", "Jetpack Compose", tomlSrc);
+    if (/androidx\.room|room-runtime/.test(toml)) add("Persistência Local", "Room (SQLite)", tomlSrc);
+    if (/sqldelight/i.test(toml)) add("Persistência Local", "SQLDelight", tomlSrc);
+    if (/ktor/.test(toml)) add("Rede", "Ktor Client", tomlSrc);
+    if (/hilt/.test(toml)) add("Injeção de Dependência", "Hilt", tomlSrc);
+    if (/koin/.test(toml)) add("Injeção de Dependência", "Koin", tomlSrc);
+    if (/supabase/i.test(toml)) add("Backend / BaaS", "Supabase Kotlin", tomlSrc);
+    if (/firebase/i.test(toml)) add("Serviços Mobile", "Firebase Android/KMP", tomlSrc);
+    if (/junit|mockk|turbine/i.test(toml)) add("Testes", "JUnit / MockK / Turbine", tomlSrc);
+  }
+
   // 2. iOS / Swift
   if (existsSync(join(directory, "Package.swift")) || existsSync(join(directory, "Podfile")) || existsSync(join(directory, "Info.plist"))) {
     const src = existsSync(join(directory, "Package.swift")) ? "Package.swift" : existsSync(join(directory, "Podfile")) ? "Podfile" : "Info.plist";

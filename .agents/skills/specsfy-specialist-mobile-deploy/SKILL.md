@@ -53,4 +53,4 @@ description: "Projetar, implementar e revisar pipelines de build, assinatura de 
 - `$specsfy-specialist-firebase` para upload de símbolos ao Crashlytics e distribuição via Firebase App Distribution.
 - `$specsfy-specialist-gitflow` quando o projeto utilizar branches `release/*` e `hotfix/*` associadas ao pipeline de publicação.
 
-Leia [references/standards.md](references/standards.md) para checklist de submissão Play Store e App Store, comandos de build de release e fontes oficiais.
+Leia [references/standards.md](references/standards.md) para checklist de submissão Play Store e App Store, comandos de build de release e fontes oficiais, e [references/store-review-checklist.md](references/store-review-checklist.md) antes de submeter binários para revisão da Apple App Store e Google Play Console.

@@ -37,6 +37,9 @@ Executa o instalador diretamente do GitHub em cache temporário e copia apenas a
 # Detecta automaticamente a stack mobile do projeto atual e instala as skills necessárias:
 npx --yes github:A97Reis/specsfy-mobile --project . --detected
 
+# Opcional: inclua --with-ci para gerar o workflow de CI em .github/workflows/specsfy-mobile-ci.yml:
+npx --yes github:A97Reis/specsfy-mobile --project . --detected --with-ci
+
 # Ou, se o projeto ainda estiver vazio e você quiser copiar TODAS as 44 skills de uma vez:
 npx --yes github:A97Reis/specsfy-mobile --project . --all
 ```

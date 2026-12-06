@@ -13,6 +13,7 @@
   },
   "scripts": {
     "install:mobile": "node ./scripts/install-mobile.mjs",
+    "doctor:mobile": "node ./.agents/skills/specsfy-setup/scripts/doctor-mobile.mjs --project .",
     "verify": "node ./.agents/skills/specsfy-04-validate/scripts/verify_repo.mjs ."
   },
   "engines": {

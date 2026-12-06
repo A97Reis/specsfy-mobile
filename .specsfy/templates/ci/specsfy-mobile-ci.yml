@@ -1,0 +1,45 @@
+name: Specsfy Mobile CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  specsfy-verify:
+    name: Validar Specs, Contratos e Skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validar contrato Specsfy Mobile
+        run: node .agents/skills/specsfy-04-validate/scripts/verify_repo.mjs .
+
+  mobile-tests:
+    name: Testes Automatizados da Plataforma
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rodar testes Android / KMP / CMP (quando existir gradlew)
+        if: hashFiles('gradlew') != ''
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest
+      - name: Rodar testes Flutter (quando existir pubspec.yaml)
+        if: hashFiles('pubspec.yaml') != ''
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: |
+          if [ -f pubspec.yaml ]; then
+            flutter pub get
+            flutter analyze
+            flutter test
+          fi
+      - name: Rodar testes React Native / Ionic (quando existir package.json)
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci
+          npm test -- --watchAll=false

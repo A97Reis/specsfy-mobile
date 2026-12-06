@@ -79,7 +79,8 @@ configurações do repositório. Depois siga a ordem:
    comprovado.
 3. Use a stack, os comandos e os caminhos reais da plataforma mobile:
    `./gradlew testDebugUnitTest` (Android/KMP/CMP), `swift test`/`xcodebuild test` (iOS),
-   `flutter test` (Flutter), ou `jest`/`vitest` (React Native/Ionic).
+   `flutter test` (Flutter), ou `jest`/`vitest` (React Native/Ionic). Consulte
+   [references/stack-presets.md](references/stack-presets.md) para os caminhos e comandos padrão de cada stack.
 4. Execute o monitor antes de planejar:
 
    ```bash

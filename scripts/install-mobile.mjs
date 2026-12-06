@@ -20,6 +20,7 @@ const projectIdx = args.indexOf("--project");
 const targetProject = resolve(projectIdx >= 0 ? args[projectIdx + 1] : process.cwd());
 const detectFlag = args.includes("--detected") || !args.includes("--base-only");
 const installAllFlag = args.includes("--all");
+const withCiFlag = args.includes("--with-ci");
 const forceFlag = args.includes("--force");
 const isSelf = targetProject === root;
 
@@ -154,6 +155,17 @@ if (detectFlag || installAllFlag) {
     if (existsSync(specSource)) {
       await cp(specSource, specDest, { recursive: true });
     }
+  }
+}
+
+if (withCiFlag) {
+  const ciSrc = join(root, ".specsfy", "templates", "ci", "specsfy-mobile-ci.yml");
+  const ciDestDir = join(targetProject, ".github", "workflows");
+  const ciDest = join(ciDestDir, "specsfy-mobile-ci.yml");
+  if (existsSync(ciSrc) && (forceFlag || !existsSync(ciDest))) {
+    await mkdir(ciDestDir, { recursive: true });
+    await cp(ciSrc, ciDest);
+    console.log(`✓ Workflow GitHub Actions criado em .github/workflows/specsfy-mobile-ci.yml`);
   }
 }
 
