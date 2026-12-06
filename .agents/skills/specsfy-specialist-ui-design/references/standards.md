@@ -17,13 +17,8 @@ comparações ou exceções explícitas, escolha navegação orientada à tarefa
 
 ## Design system e CRUD
 
-Antes da composição, leia `DESIGNSYSTEM.MD` e aplique seus defaults. Para uma
-superfície CRUD, use `PageHeader` em todas as páginas, `DataGrid` na lista,
-`DetailLists` no detalhe e formulários em seções com duas colunas responsivas em
-criar e editar. Labels ficam acima dos campos e a mensagem de erro aparece em
-vermelho abaixo do campo. O shell renderiza `Breadcrumb` em toda tela, com a
-equipe ativa, o módulo e a tela atual; em Laravel, reutilize o componente
-existente.
+Antes da composição, leia `DESIGNSYSTEM.MD` e aplique seus defaults mobile. Para uma
+superfície CRUD mobile, use `TopAppBar` consistente em todas as telas, lista vertical reciclada (`LazyColumn`, `ListView.builder`, `FlatList`/`FlashList`) com `Pull-to-Refresh` na listagem, cards/seções agrupadas no detalhe e formulários em coluna única vertical em criar e editar. Labels ficam fixos acima dos campos e a mensagem de erro aparece em vermelho abaixo do campo com feedback acessível.
 
 ## Hierarquia e densidade
 
@@ -31,15 +26,11 @@ existente.
   componente.
 - Use proximidade para formar grupos, alinhamento para comparação e contraste
   para prioridade; não dependa apenas de escala tipográfica.
-- Mantenha a ação primária única por região. Ações secundárias podem coexistir
-  quando não competem visualmente nem têm consequência semelhante.
-- Em superfícies operacionais frequentes, privilegie escaneamento e comparação;
+- Mantenha a ação primária única por região e posicionada na zona de alcance natural do polegar. Ações secundárias podem coexistir quando não competem visualmente nem têm consequência semelhante.
+- Em superfícies operacionais frequentes, privilegie escaneamento rápido;
   em onboarding e escolhas raras, privilegie explicação e prevenção de erro.
-- Permita que densidade altere espaço, não significado ou conjunto de ações.
-- Separe cada seção de formulário em coluna de contexto e painel de campos;
-  use duas colunas nos breakpoints largos e uma no mobile.
-- Faça a linha do DataGrid abrir o detalhe por clique e teclado; reserve ações
-  internas para uma camada acima do link da linha.
+- Permita que densidade altere espaço, não significado ou conjunto de ações, mantendo alvos de toque mínimos de `48x48 dp` (Android) / `44x44 pt` (iOS).
+- Faça o card/item da lista abrir o detalhe por toque; reserve ações destrutivas ou secundárias para swipe actions ou menu contextual claro.
 
 ## Dados e componentes
 

@@ -23,7 +23,7 @@ pendência.
 Modo de interação: `perguntas`.
 Antes de formular qualquer pergunta, leia e aplique o
 `Contrato de perguntas numeradas` de `.specsfy/Spec.md`. A pergunta típica
-desta skill é qual runner adotar em projeto Node sem PHP.
+desta skill é confirmar o runner ou nível de teste mobile quando não estiver explícito.
 
 ## Pronto quando
 
@@ -92,15 +92,11 @@ a configuração do projeto e `references/test-levels.md`. Depois:
    `prepare`, use `Status: Defined` e `Plan Gate: Pending`; nos modos `cycle`
    e `verify`, use `Status: Planned` ou `Implementing`.
 2. Selecione uma fatia vertical pequena: um `AC` Gherkin e seus `FR/NFR`.
-3. Resolva o runner de testes pela stack antes de escrever testes:
-   - projeto PHP (`composer.json` ou `artisan`), inclusive PHP + Node: use
-     Pest;
-   - projeto Node sem PHP: pergunte ao usuário qual runner adotar antes de
-     instalar ou configurar e recomende Vitest por padrão. Considere a decisão
-     materializada quando `package.json` expuser o script `test:tdd`; não
-     escolha nem instale dependência silenciosamente;
-   - outra stack: preserve o runner existente ou pergunte quando não houver
-     decisão reproduzível.
+3. Resolva o runner de testes pela plataforma mobile antes de escrever testes:
+   - Android / KMP / CMP (`build.gradle.kts`): `./gradlew testDebugUnitTest` (JUnit, MockK, Turbine, Compose UI Test);
+   - iOS (`Package.swift`, `.xcodeproj`): `swift test` ou `xcodebuild test` (Swift Testing / XCTest);
+   - Flutter (`pubspec.yaml`): `flutter test`;
+   - React Native / Ionic (`package.json`): runner JS/TS (`jest` / `vitest` / `@testing-library/react-native`). Pergunte ao usuário antes de instalar caso ainda não esteja configurado.
 4. Confira o ambiente e o comando com `check_database_safety.mjs`. Se o estado
    não for `SAFE`, não execute teste algum e mantenha a etapa pendente.
 5. Escolha com `references/test-levels.md` o nível mais baixo que ainda prova o
@@ -112,16 +108,13 @@ a configuração do projeto e `references/test-levels.md`. Depois:
   mudar seu significado. Os termos Given/When/Then permanecem apenas na
   `spec.md`; não crie, copie nem execute arquivos `.feature` ou step
   definitions.
-- Em PHP, escreva o teste TDD com Pest em `tests/Feature/` ou `tests/Unit/`,
-  no menor nível que prova o comportamento. Marque cada caso executável,
-  imediatamente junto à sua definição, com:
+- Escreva o teste TDD no formato e diretório nativo da plataforma (`src/test/`, `commonTest/`, `Tests/`, `test/`, `__tests__/`), no menor nível que prova o comportamento. Marque cada caso executável, imediatamente junto à sua definição, com:
 
-  ```php
+  ```kotlin
   // SPECSFY: US-001 FR-001 AC-001
   ```
 
-- Em Node, depois da resposta do usuário, escreva o teste TDD no runner
-  escolhido e use `SPECSFY: US-001 FR-001 AC-001`.
+- O mesmo comentário `// SPECSFY: US-001 FR-001 AC-001` funciona em Kotlin, Swift, Dart e TypeScript/JavaScript.
 - Materialize no mínimo três casos TDD distintos para a feature inteira e para
   cada `US`, `FR` e `NFR`: caminho feliz, regra ou variação crítica, e falha ou
   limite material. Um único marcador `SPECSFY:` compartilhado pelo arquivo

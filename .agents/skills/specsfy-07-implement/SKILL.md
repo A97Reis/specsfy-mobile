@@ -69,12 +69,10 @@ node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs \
 
 Exija isolamento de banco em memória nos testes mobile e nunca aponte testes automatizados para instâncias remotas de produção.
 
-Comandos que apagam, recriam ou zeram banco e schema são sempre ignorados,
-mesmo com autorização: `migrate:fresh`, `migrate:refresh`, `migrate:reset`,
-`migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`,
-`DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE` e equivalentes,
-inclusive por scripts indiretos e testes com `RefreshDatabase` ou
-`DatabaseMigrations`. Use isolamento transacional e fixtures mínimas.
+Comandos e configurações que apagam, recriam ou zeram banco e schema são sempre ignorados,
+mesmo com autorização: `fallbackToDestructiveMigration` em produção, `supabase db reset --linked`,
+`DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE` e equivalentes.
+Use bancos isolados em memória (`inMemoryDatabaseBuilder`, SQLite `:memory:`, `isStoredInMemoryOnly: true`) e fixtures mínimas.
 
 ## Revisão visual obrigatória
 
@@ -162,8 +160,7 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
    resultado verificável. Marque `PREP`.
 2. **Teste (`[TEST]`).** Siga `$specsfy-06-tdd-bdd`: use o Gherkin da spec
    como referência para desenhar o teste TDD, adicione os marcadores
-   `SPECSFY:` e observe RED válido. Não crie nem execute `.feature`. Em PHP,
-   use Pest; em Node, somente o runner confirmado pelo usuário.
+   `SPECSFY:` e observe RED válido no runner da plataforma mobile. Não crie nem execute `.feature`.
 3. **Pré-condição de código (`[CODE]`).** Confirme que o predecessor TDD está
    concluído para os mesmos IDs, com RED registrado na seção 11. Sem isso, não
    altere produção: anuncie a pendência e retorne automaticamente para

@@ -1,6 +1,6 @@
 ---
 name: specsfy-documentator
-description: "Reconstrói a documentação técnica completa em docs/ e o registro de pacotes npm e Composer em .specsfy/PACKAGES.md a partir do código existente, manifests e lockfiles, preservando o conteúdo humano. Use depois de cada implementação, quando o monitor de contexto ou o progresso apontar docs/ ou PACKAGES.md ausente ou desatualizado, ou quando o usuário pedir para documentar o sistema. Não use para escrever specs, PROJECT.md ou regras (use specsfy-03-specify, specsfy-setup ou specsfy-aux-rules)."
+description: "Reconstrói a documentação técnica completa em docs/ e o registro de pacotes mobile (Gradle, SPM/CocoaPods, Pub, npm) em .specsfy/PACKAGES.md a partir do código existente, manifests e lockfiles, preservando o conteúdo humano. Use depois de cada implementação, quando o monitor de contexto ou o progresso apontar docs/ ou PACKAGES.md ausente ou desatualizado, ou quando o usuário pedir para documentar o sistema. Não use para escrever specs, PROJECT.md ou regras (use specsfy-03-specify, specsfy-setup ou specsfy-aux-rules)."
 ---
 
 # Documentar o sistema
@@ -72,7 +72,7 @@ Manter em `docs/`:
 - banco e entidades com `erDiagram`;
 - fluxos com `flowchart` e `sequenceDiagram`;
 - guia e resumo dos testes;
-- frontend, views, React e Tailwind;
+- interfaces, telas mobile, navegação, design system e acessibilidade;
 - bibliotecas e pacotes nativos, de framework, integrados e terceiros, com
   versão, fonte e referência GitHub;
 - integrações e variáveis de configuração sem valores sensíveis;
@@ -80,8 +80,7 @@ Manter em `docs/`:
 
 Manter em `.specsfy/PACKAGES.md`:
 
-- todos os pacotes npm e Composer encontrados nos manifests e lockfiles,
-  inclusive dependências transitivas registradas localmente;
+- todos os pacotes encontrados nos manifests e lockfiles mobile (`gradle/libs.versions.toml`, `build.gradle.kts`, `Package.swift`, `Podfile.lock`, `pubspec.yaml`/`pubspec.lock`, `package.json`/`package-lock.json`), inclusive dependências transitivas registradas localmente;
 - gerenciador, escopo, nome, versão, finalidade curta e fonte de cada pacote;
 - descrição declarada no lockfile ou no pacote instalado, quando existir;
 - aviso explícito quando os metadados locais não comprovarem a finalidade.

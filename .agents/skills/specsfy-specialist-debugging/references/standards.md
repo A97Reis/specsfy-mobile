@@ -54,12 +54,11 @@ concorrência que também existem em produção.
 
 ## Ferramentas por ambiente
 
-- Node.js/browser: `--inspect` + Chrome DevTools, `node --prof` para CPU
-  profiling, `console.trace()` para stack em ponto de interesse.
-- Python: `pdb`/`breakpoint()`, `cProfile` para CPU, `tracemalloc` para
-  memória, `faulthandler` para travas.
-- Bancos: `EXPLAIN (ANALYZE, BUFFERS)` no Postgres para causa de query lenta;
-  `pg_stat_activity` para lock e query em execução.
+- Android / KMP / CMP: Android Studio Profiler (CPU, Memory, Network), Logcat filtrado por PID/tag, Layout Inspector e Compose Recomposition Counts.
+- iOS (Swift / SwiftUI): Xcode Instruments (Time Profiler, Allocations, Leaks), Console/OSLog e View Hierarchy Debugger.
+- Flutter: Flutter DevTools (Widget Inspector, CPU Profiler, Memory View) e `flutter logs`.
+- React Native / Ionic: React Native DevTools / Flipper / Chrome DevTools (`--inspect`), `adb logcat` e Safari Web Inspector para WKWebView.
+- Bancos: `EXPLAIN (ANALYZE, BUFFERS)` no Postgres/Supabase para causa de query lenta; `Database Inspector` no Android Studio para SQLite/Room local.
 - Distribuído: trace com OpenTelemetry, correlação por `trace id` em todos
   os logs estruturados dos serviços envolvidos.
 
@@ -74,9 +73,9 @@ próximo diagnóstico parecido.
 ## Fontes oficiais
 
 - git-bisect: https://git-scm.com/docs/git-bisect
-- Chrome DevTools (debugging JS): https://developer.chrome.com/docs/devtools/
-- Python `pdb`: https://docs.python.org/3/library/pdb.html
-- Python `cProfile`/`profile`: https://docs.python.org/3/library/profile.html
-- PostgreSQL monitoring e `pg_stat_activity`: https://www.postgresql.org/docs/current/monitoring.html
+- Android Studio Profiler & Logcat: https://developer.android.com/studio/profile/android-profiler
+- Xcode Instruments & Debugging: https://developer.apple.com/documentation/xcode/diagnosing-memory-thread-and-crash-issues-early
+- Flutter DevTools: https://docs.flutter.dev/tools/devtools/overview
+- React Native Debugging: https://reactnative.dev/docs/debugging
 - PostgreSQL `EXPLAIN`: https://www.postgresql.org/docs/current/using-explain.html
 - OpenTelemetry traces: https://opentelemetry.io/docs/concepts/signals/traces/

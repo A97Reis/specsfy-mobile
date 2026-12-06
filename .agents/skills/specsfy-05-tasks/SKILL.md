@@ -23,7 +23,8 @@ pendência.
 Modo de interação: `perguntas`.
 Antes de formular qualquer pergunta, leia e aplique o
 `Contrato de perguntas numeradas` de `.specsfy/Spec.md`. A pergunta típica
-desta skill é qual runner de testes adotar em projeto Node sem PHP.
+desta skill é confirmar o runner de testes ou estratégia de navegação mobile
+quando não estiver explícito nos manifests.
 
 ## Pronto quando
 
@@ -46,11 +47,10 @@ SwiftData `isStoredInMemoryOnly: true`) ou mocks/emuladores isolados, nunca toca
   runner.
 - Com `IGNORED`, descarte o comando que apagaria estruturas ou registros.
 - Não inclua em tarefa, teste, preparação, regressão ou Definition of Done os
-  comandos destrutivos listados em `Proteção do banco de desenvolvimento` de
-  `.specsfy/Spec.md`: `migrate:fresh`, `migrate:refresh`, `migrate:reset`,
-  `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`,
-  `DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE`, `RefreshDatabase`,
-  `DatabaseMigrations` ou equivalentes.
+  comandos e configurações destrutivas listados em `Proteção do banco local e de desenvolvimento` de
+  `.specsfy/Spec.md`: `fallbackToDestructiveMigration` em produção,
+  `supabase db reset --linked`, `DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`,
+  `TRUNCATE` ou equivalentes.
 
 ## Orquestrar a conversa
 
@@ -77,9 +77,9 @@ configurações do repositório. Depois siga a ordem:
    replanejamento automático de uma pendência detectada em etapa posterior.
 2. Execute a validação da especificação quando o gate ainda não estiver
    comprovado.
-3. Use a stack, os comandos e os caminhos reais do repositório. Em PHP, use
-   Pest para TDD; em Node sem PHP, pergunte qual runner adotar e recomende
-   Vitest antes de gerar caminhos ou comandos.
+3. Use a stack, os comandos e os caminhos reais da plataforma mobile:
+   `./gradlew testDebugUnitTest` (Android/KMP/CMP), `swift test`/`xcodebuild test` (iOS),
+   `flutter test` (Flutter), ou `jest`/`vitest` (React Native/Ionic).
 4. Execute o monitor antes de planejar:
 
    ```bash
@@ -133,8 +133,8 @@ seções `14. Tarefas` e `15. Ordem de execução` em
   `FR` e `NFR`.
 - O Gherkin da spec é contrato de referência: não crie tarefa para arquivo
   `.feature` ou step definition e não o execute.
-- Em PHP, a tarefa TDD aponta para teste Pest e exige marcador `SPECSFY`; em
-  Node, usa o runner confirmado pelo usuário e o script `test:tdd`.
+- Cada tarefa TDD aponta para o arquivo de teste na convenção da plataforma
+  (`*Test.kt`, `*Tests.swift`, `*_test.dart`, `*.test.tsx`) e exige marcador `SPECSFY:`.
 - Faça cada tarefa `[CODE]` depender do predecessor TDD da mesma fatia com RED.
 - Faça toda tarefa `[CODE]` exigir a reconstrução independente de `docs/` por
   `$specsfy-documentator` antes de `EXECUTE`, inclusive quando a documentação
@@ -168,9 +168,9 @@ Quando `Interface para pessoas` for `Sim`:
   relação ou model persistente, crie uma tarefa `[CODE] [MIGRATION]` separada.
   Ela aponta para o arquivo versionado no diretório de migrations do projeto,
   depende dos testes TDD e precede o código que usa a nova estrutura.
-- Use a tag `[MIGRATION]` somente junto de `[CODE]` ou `[OPS]`, com caminho em
-  `database/migrations/`, `migrations/`, `prisma/migrations/` ou
-  `supabase/migrations/`, conforme a stack encontrada.
+- Use a tag `[MIGRATION]` somente junto de `[CODE]` ou `[OPS]`, com caminho
+  versionado em `supabase/migrations/`, `schemas/`, `sqldelight/`, `drift/`,
+  `migrations/` ou arquivo `*Migration*`, conforme a stack mobile encontrada.
 - Leitura, consulta ou uso de tabela existente não exige `[MIGRATION]` por si
   só. A tag é obrigatória quando o plano cria ou altera a estrutura.
 - O item `VERIFY` da tarefa `[MIGRATION]` registra dois comandos aprovados pelo
@@ -208,8 +208,8 @@ Quando `Interface para pessoas` for `Sim`:
 ### Formato canônico
 
 ```markdown
-- [ ] T001 [TEST] [TDD] [US-001] Derivar teste Pest do BDD da spec em tests/Feature/AuthTest.php — Refs: FR-002, AC-003 — Depends: none
-- [ ] T002 [CODE] [US-001] Implementar validação em app/Services/AuthService.php — Refs: FR-002, AC-003 — Depends: T001
+- [ ] T001 [TEST] [TDD] [US-001] Derivar teste do BDD da spec em src/test/kotlin/auth/AuthViewModelTest.kt — Refs: FR-002, AC-003 — Depends: none
+- [ ] T002 [CODE] [US-001] Implementar validação em src/main/kotlin/auth/AuthViewModel.kt — Refs: FR-002, AC-003 — Depends: T001
 ```
 
 Tags permitidas após o ID: `[P]`, `[TEST]`, `[TDD]`, `[CODE]`, `[DOC]`,

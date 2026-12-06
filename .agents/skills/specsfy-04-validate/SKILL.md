@@ -198,10 +198,9 @@ node .agents/skills/specsfy-04-validate/scripts/verify_repo.mjs . \
   `specsfy-documentator` e as três `specsfy-aux-*`. Ele também valida cada
   `specsfy-specialist-*` instalada, sem impor um total máximo de especialistas.
 - O Gherkin BDD é referência exclusiva da `spec.md`, e o enforcement não
-  executa `.feature`. Os testes derivados rodam com Pest em projetos PHP,
-  inclusive PHP + Node. Em projeto Node sem PHP, o runner exige um script
-  `test:tdd`; quando ele falta, a falha orienta a skill a perguntar ao usuário
-  e sugerir Vitest.
+  executa `.feature`. Os testes derivados rodam no runner nativo da plataforma
+  mobile (`./gradlew testDebugUnitTest`, `swift test`/`xcodebuild test`,
+  `flutter test`) ou no runner JS/TS (`jest`, `vitest`) em React Native/Ionic.
 
 ## Especialistas sob demanda
 
