@@ -23,5 +23,5 @@
 
 - Material Design 3 (M3) Guidelines: https://m3.material.io
 - Apple Human Interface Guidelines (HIG): https://developer.apple.com/design/human-interface-guidelines
-- Material 3 Adaptive Layout & Navigation: https://m3.material.io/foundations/layout/applying-layout/window-size-classes
+- Material 3 Adaptive Layout & Window Size Classes: https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
 - Apple HIG Layout & Safe Areas: https://developer.apple.com/design/human-interface-guidelines/layout

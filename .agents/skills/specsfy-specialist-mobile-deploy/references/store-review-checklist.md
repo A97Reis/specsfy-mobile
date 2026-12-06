@@ -28,5 +28,5 @@ Use este checklist antes de gerar o build final de produção (`.aab` / `.ipa`) 
 
 - Apple App Review Guidelines: https://developer.apple.com/app-store/review/guidelines/
 - Apple Account Deletion Requirements: https://developer.apple.com/support/offering-account-deletion-in-your-app/
-- Google Play Policy Center: https://support.google.com/googleplay/android-developer/topic/9858052
+- Google Play Policy Center: https://support.google.com/googleplay/android-developer/
 - Google Play Target API Level Requirements: https://developer.android.com/google/play/requirements/target-sdk
