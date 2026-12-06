@@ -169,8 +169,11 @@ exigindo autorização específica.
   `US`, `FR` e `NFR`. Conte cobertura somente quando o `AC` declarar o ID em
   `**Cobre**`; use caminho feliz, variação/regra crítica e falha ou limite
   material para ampliar contexto sem duplicar cenários equivalentes.
-- Inclua fora de escopo, erros, limites, segurança e acessibilidade quando
-  relevantes.
+- Inclua fora de escopo, erros, limites, acessibilidade e critérios transversais
+  de segurança (`$specsfy-specialist-mobile-security`) e performance
+  (`$specsfy-specialist-mobile-performance`) sempre que a entrega envolver
+  UI/listas, rede/API, persistência, autenticação, permissões ou dados do
+  usuário (sem criar NFRs artificiais para alterações triviais).
 - Mantenha a seção técnica concreta o bastante para permitir tarefas com
   caminhos de arquivo, sem confundir escolha interna com resultado do usuário.
 - Registre defaults reversíveis em `Suposições`; peça esclarecimento apenas

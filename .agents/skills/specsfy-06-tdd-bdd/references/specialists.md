@@ -9,10 +9,12 @@ memória e comandos compatíveis:
 - **Flutter**: `specsfy-specialist-flutter` (`flutter test`, `testWidgets`, `blocTest`);
 - **React Native / Ionic**: `specsfy-specialist-react-native` e
   `specsfy-specialist-ionic` (Jest, Vitest, React Native Testing Library, Maestro);
-- **acessibilidade, segurança e performance**:
+- **acessibilidade, segurança e performance (transversais)**:
   `specsfy-specialist-mobile-accessibility`,
   `specsfy-specialist-mobile-security` e
-  `specsfy-specialist-mobile-performance`;
+  `specsfy-specialist-mobile-performance` (sempre que os testes cobrirem
+  autenticação/tokens, persistência, rede, listas ou renderização; sem
+  burocracia extra em ajustes triviais);
 - **persistência e RLS**: `specsfy-specialist-mobile-persistence` e
   `specsfy-specialist-supabase`.
 

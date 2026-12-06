@@ -97,12 +97,16 @@ em paralelo; as etapas dependem do resultado da anterior.
 11. **Documentar.** Em toda execução completa do setup, carregue
     `$specsfy-documentator` depois das auxiliares (seção `Cobertura funcional
     obrigatória no setup`).
-12. **Gitflow, somente sob pedido.** Quando a pessoa pedir ou indicar
+12. **Oferecer preenchimento do MVP (`MVP.md`).** Se `MVP.md` ainda não existir
+    em `<raiz>`, pergunte se a pessoa deseja preenchê-lo agora de forma guiada
+    a partir de `.specsfy/templates/MVP-Mobile.md` (seção `Preenchimento guiado
+    do MVP (MVP.md)`).
+13. **Gitflow, somente sob pedido.** Quando a pessoa pedir ou indicar
     explicitamente Gitflow (ver [references/gitflow.md](references/gitflow.md)),
     anuncie o handoff, carregue `$specsfy-specialist-gitflow` e registre a
     convenção de branches confirmada em `RULES.md` via `$specsfy-aux-rules`.
     Uma branch `develop` ou outro sinal implícito no repositório não é pedido.
-13. **Fechar.** Execute o monitor novamente e resolva todo `PENDING`.
+14. **Fechar.** Execute o monitor novamente e resolva todo `PENDING`.
 
 ## Pronto quando
 
@@ -245,6 +249,52 @@ dos blocos gerenciados e resolva qualquer `PENDING` antes de encerrar. Quando
 aplicação, persistência ou dependências mudarem durante outra etapa, o
 documentador roda de novo ao fim da implementação.
 
+## Preenchimento guiado do MVP (`MVP.md`)
+
+Ao final do `Caminho completo`, verifique se `<raiz>/MVP.md` já existe. Nunca
+sobrescreva um `MVP.md` existente.
+
+Se `<raiz>/MVP.md` **não existir**, faça uma pergunta seguindo o
+`Contrato de perguntas numeradas` (preferencialmente via `ask_question`):
+
+```text
+Não encontrei um arquivo MVP.md na raiz do projeto. Como deseja prosseguir?
+1. Preencher o MVP.md agora em entrevista guiada (Recomendado para apps novos)
+2. Gerar apenas o modelo vazio a partir de .specsfy/templates/MVP-Mobile.md para preencher depois
+3. Pular esta etapa (ex.: projeto já existente sem importação de MVP)
+```
+
+- **Opção 1 (Entrevista guiada):**
+  1. Leia `.specsfy/templates/MVP-Mobile.md` e aproveite tudo o que já foi
+     confirmado durante o setup (nome do app, plataforma mobile detectada,
+     backend como Supabase/Firebase e persistência local) para não repetir
+     perguntas.
+  2. Conduza uma entrevista curta e adaptativa cobrindo apenas as lacunas das
+     seções do template:
+     - **Visão Geral do Produto**: nome do aplicativo, problema resolvido,
+       público-alvo e plataformas alvo no MVP.
+     - **Autenticação, Sessão & Compliance**: métodos de login/cadastro e
+       confirmação do fluxo obrigatório de exclusão de conta (quando houver
+       criação de conta).
+     - **Telas e Jornadas Principais**: tela inicial/lista principal (busca,
+       filtros, Pull-to-Refresh), detalhe, criação/edição e configurações/perfil.
+     - **Recursos Nativos, Offline e Backend**: nível de funcionamento offline,
+       notificações push (FCM/APNs), permissões de hardware/SO e backend.
+     - **Critério de Saída do MVP**: confirme ou ajuste os critérios padrão do
+       template para a Milestone M01.
+  3. Grave `<raiz>/MVP.md` seguindo a estrutura de
+     `.specsfy/templates/MVP-Mobile.md`, registrando apenas decisões confirmadas
+     pela pessoa (sem inventar funcionalidades).
+  4. Ao concluir, informe que o `MVP.md` está pronto e que o próximo passo
+     para gerar a milestone M01, os backlogs e as specs iniciais é executar
+     `$specsfy-mvp-milestone-interviewer`.
+- **Opção 2 (Modelo vazio):** copie `.specsfy/templates/MVP-Mobile.md` para
+  `<raiz>/MVP.md` (substituindo `{{APP_NAME}}` se o nome do app já for
+  conhecido) e oriente a pessoa a preenchê-lo antes de rodar
+  `$specsfy-mvp-milestone-interviewer`.
+- **Opção 3 (Pular):** registre que o `MVP.md` não foi criado e siga para o
+  fechamento do setup.
+
 ## Proteção do banco durante o setup
 
 Execute:
@@ -324,3 +374,5 @@ Depois de ler a stack:
 | `specsfy-specialist-design-system` | regras macro mobile (Material 3 / Apple HIG) em `DESIGNSYSTEM.MD` |
 | `specsfy-specialist-mobile-accessibility` | TalkBack, VoiceOver, Dynamic Type e alvos de toque |
 | `specsfy-specialist-interface-experience` | descoberta e organização de telas, fluxos e estados mobile |
+| `specsfy-specialist-mobile-security` | armazenamento seguro, PKCE/biometria, proteção de segredos e prevenção de vazamentos |
+| `specsfy-specialist-mobile-performance` | fluidez 60/120 fps, listas/paginação, startup, memória e uso eficiente de rede/bateria |

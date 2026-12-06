@@ -72,6 +72,7 @@ Execute o $specsfy-setup no diretório atual
 - O agente lê os manifestos do seu app (`build.gradle.kts`, `pubspec.yaml`, `Package.swift`, `package.json`, `supabase/config.toml`, etc.).
 - Gera os documentos vivos do seu projeto (`PROJECT.md`, `INTERFACE.md`, `DESIGNSYSTEM.MD`, `.specsfy/STACK.md`, `.specsfy/DATABASE.md`, `.specsfy/RULES.md`, `.specsfy/PACKAGES.md` e `.specsfy/USER-PROFILE.md`).
 - Faz perguntas numeradas (`ask_question`) somente sobre decisões que ainda não existam no código.
+- Se `MVP.md` ainda não existir na raiz, oferece preenchê-lo em entrevista guiada a partir de `.specsfy/templates/MVP-Mobile.md` (ou gerar o modelo para preenchimento posterior).
 
 ---
 
