@@ -16,6 +16,9 @@ jobs:
           node-version: "22"
       - name: Validar contrato Specsfy Mobile
         run: node .agents/skills/specsfy-04-validate/scripts/verify_repo.mjs .
+      - name: Validar contraste Light/Dark e Design Tokens Mobile
+        if: hashFiles('.specsfy/design-tokens.json') != ''
+        run: node .agents/skills/specsfy-specialist-design-system/scripts/design_tokens.mjs check --project .
 
   mobile-tests:
     name: Testes Automatizados da Plataforma

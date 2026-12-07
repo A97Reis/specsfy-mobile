@@ -14,7 +14,9 @@ Detecte manifests e arquivos antes de carregar:
 - bancos locais e `[MIGRATION]` → `specsfy-specialist-mobile-persistence`;
 - telas e fluxos visuais → `specsfy-specialist-design-system`,
   `specsfy-specialist-ui-design`, `specsfy-specialist-ux-design` e
-  `specsfy-specialist-mobile-accessibility`;
+  `specsfy-specialist-mobile-accessibility` (use `design_tokens.mjs check` e
+  `design_tokens.mjs generate --stack auto` quando `.specsfy/design-tokens.json`
+  existir);
 - **segurança e performance (transversais padrão)**:
   `specsfy-specialist-mobile-security` e `specsfy-specialist-mobile-performance`
   sempre que a tarefa envolver UI/listas, rede/API, persistência local,

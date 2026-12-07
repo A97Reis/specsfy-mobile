@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "Specsfy Mobile Design Tokens",
+  "platforms": ["android", "ios", "flutter", "react-native", "ionic", "kmp", "cmp"],
+  "light": {
+    "primary": "#1D4ED8",
+    "onPrimary": "#FFFFFF",
+    "primaryContainer": "#DBEAFE",
+    "onPrimaryContainer": "#1E3A8A",
+    "secondary": "#0F766E",
+    "onSecondary": "#FFFFFF",
+    "background": "#F8FAFC",
+    "onBackground": "#0F172A",
+    "surface": "#FFFFFF",
+    "onSurface": "#0F172A",
+    "surfaceVariant": "#F1F5F9",
+    "onSurfaceVariant": "#334155",
+    "outline": "#64748B",
+    "error": "#B91C1C",
+    "onError": "#FFFFFF",
+    "success": "#15803D",
+    "onSuccess": "#FFFFFF",
+    "warning": "#B45309",
+    "onWarning": "#FFFFFF"
+  },
+  "dark": {
+    "primary": "#93C5FD",
+    "onPrimary": "#0F172A",
+    "primaryContainer": "#1E3A8A",
+    "onPrimaryContainer": "#DBEAFE",
+    "secondary": "#5EEAD4",
+    "onSecondary": "#0F172A",
+    "background": "#0B1120",
+    "onBackground": "#F8FAFC",
+    "surface": "#111827",
+    "onSurface": "#F8FAFC",
+    "surfaceVariant": "#1E293B",
+    "onSurfaceVariant": "#CBD5E1",
+    "outline": "#94A3B8",
+    "error": "#FCA5A5",
+    "onError": "#450A0A",
+    "success": "#86EFAC",
+    "onSuccess": "#052E16",
+    "warning": "#FCD34D",
+    "onWarning": "#451A03"
+  },
+  "contrastPairs": [
+    { "fg": "onPrimary", "bg": "primary", "minRatio": 4.5, "role": "Texto/ícone sobre cor primária" },
+    { "fg": "onPrimaryContainer", "bg": "primaryContainer", "minRatio": 4.5, "role": "Texto sobre container primário" },
+    { "fg": "onSecondary", "bg": "secondary", "minRatio": 4.5, "role": "Texto/ícone sobre cor secundária" },
+    { "fg": "onBackground", "bg": "background", "minRatio": 4.5, "role": "Texto principal sobre fundo" },
+    { "fg": "onSurface", "bg": "surface", "minRatio": 4.5, "role": "Texto principal sobre superfície" },
+    { "fg": "onSurfaceVariant", "bg": "surfaceVariant", "minRatio": 4.5, "role": "Texto secundário sobre superfície variante" },
+    { "fg": "outline", "bg": "surface", "minRatio": 3.0, "role": "Bordas e controles de UI (WCAG AA UI)" },
+    { "fg": "onError", "bg": "error", "minRatio": 4.5, "role": "Texto sobre estado de erro" },
+    { "fg": "onSuccess", "bg": "success", "minRatio": 4.5, "role": "Texto sobre estado de sucesso" },
+    { "fg": "onWarning", "bg": "warning", "minRatio": 4.5, "role": "Texto sobre estado de aviso" }
+  ],
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48
+  },
+  "radii": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "pill": 999
+  },
+  "touchTargets": {
+    "androidMinDp": 48,
+    "iosMinPt": 44,
+    "minGapDp": 8
+  },
+  "typography": {
+    "displayLarge": 32,
+    "titleLarge": 22,
+    "titleMedium": 16,
+    "bodyLarge": 16,
+    "bodyMedium": 14,
+    "labelLarge": 14,
+    "labelSmall": 11
+  }
+}

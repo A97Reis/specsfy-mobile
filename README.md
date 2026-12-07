@@ -70,7 +70,7 @@ Execute o $specsfy-setup no diretório atual
 
 **O que acontece:**
 - O agente lê os manifestos do seu app (`build.gradle.kts`, `pubspec.yaml`, `Package.swift`, `package.json`, `supabase/config.toml`, etc.).
-- Gera os documentos vivos do seu projeto (`PROJECT.md`, `INTERFACE.md`, `DESIGNSYSTEM.MD`, `.specsfy/STACK.md`, `.specsfy/DATABASE.md`, `.specsfy/RULES.md`, `.specsfy/PACKAGES.md` e `.specsfy/USER-PROFILE.md`).
+- Gera os documentos vivos do seu projeto (`PROJECT.md`, `INTERFACE.md`, `DESIGNSYSTEM.MD`, `.specsfy/STACK.md`, `.specsfy/DATABASE.md`, `.specsfy/RULES.md`, `.specsfy/PACKAGES.md`, `.specsfy/USER-PROFILE.md` e `.specsfy/design-tokens.json`).
 - Faz perguntas numeradas (`ask_question`) somente sobre decisões que ainda não existam no código.
 - Se `MVP.md` ainda não existir na raiz, oferece preenchê-lo em entrevista guiada a partir de `.specsfy/templates/MVP-Mobile.md` (ou gerar o modelo para preenchimento posterior).
 
@@ -130,6 +130,7 @@ Escolha conforme a sua necessidade:
 | **Fazer Code Review de uma branch ou PR** | `Revise as alterações atuais com $specsfy-specialist-code-review` |
 | **Incrementar versão (`SEMVER`) e sincronizar manifests mobile** | `node .agents/skills/specsfy-specialist-versioning/scripts/semver.mjs bump minor --project .` |
 | **Abrir TUI / CLI Specsfy já conectado ao catálogo mobile** | `node .specsfy/run-specsfy.mjs` (ou `node .specsfy/run-specsfy.mjs skills list`) |
+| **Validar contraste WCAG Light/Dark e gerar tokens da stack** | `node .agents/skills/specsfy-specialist-design-system/scripts/design_tokens.mjs check --project .` (e `generate --project . --stack auto`) |
 | **Preparar build de loja (`.aab`/`.ipa`) e Staged Rollout** | `Use $specsfy-specialist-mobile-deploy para preparar o release` |
 
 ---

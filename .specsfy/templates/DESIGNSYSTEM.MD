@@ -75,6 +75,6 @@ Toda especificação e implementação de tela deve prever os 6 estados fundamen
 Durante a implementação de qualquer tarefa de interface, é obrigatório registrar no item `VISUAL` da tarefa:
 - Conformidade com espaçamentos múltiplos de 4dp / 8dp.
 - Comportamento em tela compacta (360dp de largura) e telas maiores.
-- Teste de contraste e comportamento em Dark Mode.
+- Teste de contraste e comportamento em Dark Mode (auditado automaticamente via `.specsfy/design-tokens.json` com `node .agents/skills/specsfy-specialist-design-system/scripts/design_tokens.mjs check --project .`).
 - Comportamento do teclado ao abrir (não ocultar o campo em edição / auto-scroll com `imePadding` ou `KeyboardAvoidingView`).
 - No Antigravity em projetos Android/CMP: conferência via `compose-preview` ou `android-device-hub`.

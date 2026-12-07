@@ -176,7 +176,8 @@ const targets = new Map([
   [join(project, ".specsfy", "DATABASE.md"), await template("Database.md", { "{{STACK_LABEL}}": label, "{{STACK_GUIDANCE}}": guidance })],
   [join(project, ".specsfy", "USER-PROFILE.md"), await template("UserProfile.md", {})],
   [join(project, "INTERFACE.md"), await template("Interface.md", { "{{STACK_LABEL}}": label, "{{STACK_GUIDANCE}}": guidance })],
-  [join(project, "DESIGNSYSTEM.MD"), await template("DESIGNSYSTEM.MD", {})]
+  [join(project, "DESIGNSYSTEM.MD"), await template("DESIGNSYSTEM.MD", {})],
+  [join(project, ".specsfy", "design-tokens.json"), await template("design-tokens.json", {})]
 ]);
 
 const changed = [];

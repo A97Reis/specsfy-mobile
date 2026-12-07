@@ -135,8 +135,8 @@ regulares em `specs/` e atualiza o bloco gerenciado de `.specsfy/SPECKIT.md`.
 - `PROJECT.md`, `INTERFACE.md` e `DESIGNSYSTEM.MD` ficam na raiz. O
   `DESIGNSYSTEM.MD` nasce com defaults de interface comuns e só é criado
   quando ainda não existe.
-- `STACK.md`, `RULES.md`, `DATABASE.md`, `PACKAGES.md`, `USER-PROFILE.md` e a
-  projeção opcional `SPECKIT.md` ficam em `.specsfy/`.
+- `STACK.md`, `RULES.md`, `DATABASE.md`, `PACKAGES.md`, `USER-PROFILE.md`,
+  `design-tokens.json` e a projeção opcional `SPECKIT.md` ficam em `.specsfy/`.
 - Esses documentos são contexto derivado do projeto, não spec, gate nem
   autorização de implementação.
 - Nunca substitua um arquivo de contexto existente, mesmo incompleto: ele pode

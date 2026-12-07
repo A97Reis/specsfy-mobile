@@ -33,11 +33,20 @@ description: "Definir, evoluir e auditar o Design System Mobile do projeto em `D
 - Usar cores hexadecimais literais espalhadas nas telas em vez de tokens semânticos (`surface`, `onSurface`, `primary`, `error`), quebrando o Dark Mode.
 - Exibir apenas um spinner bloqueante em tela branca sem preservar a estrutura da página ou sem oferecer botão de nova tentativa quando a rede falha.
 
-## Validação
+## Validação e Geração de Tokens Multi-Stack
 
+- O arquivo `.specsfy/design-tokens.json` centraliza a paleta semântica **Light/Dark**, pares de contraste WCAG 2.2 AA, espaçamento (`4dp`/`8dp`), raios e alvos de toque (`48dp` Android / `44pt` iOS).
+- Antes de fechar o item `VISUAL` ou o `Delivery Gate` em entregas com interface, execute a auditoria automática de contraste e alvos de toque:
+  ```bash
+  node .agents/skills/specsfy-specialist-design-system/scripts/design_tokens.mjs check --project <raiz>
+  ```
+- Para materializar os tokens validados na stack do projeto (`android`, `ios`, `flutter`, `react-native`, `ionic`, `kmp`, `cmp` ou `auto`):
+  ```bash
+  node .agents/skills/specsfy-specialist-design-system/scripts/design_tokens.mjs generate --project <raiz> --stack auto
+  ```
 - Conferir se todas as telas especificadas ou implementadas seguem os tokens e padrões declarados em `DESIGNSYSTEM.MD` e estão registradas em `INTERFACE.md`.
 - Verificar visualmente (via `compose-preview`, simulador ou dispositivo) os 5 estados obrigatórios de cada tela de dados (`Loading`, `Empty`, `Success`, `Error`, `Offline`) nos temas Claro e Escuro.
-- Não aprovar revisão visual (`VISUAL`) se houver sobreposição de Safe Area, ausência de Pull-to-Refresh em listas dinâmicas ou teclado cobrindo campos de formulário.
+- Não aprovar revisão visual (`VISUAL`) se houver falha no `design_tokens.mjs check`, sobreposição de Safe Area, ausência de Pull-to-Refresh em listas dinâmicas ou teclado cobrindo campos de formulário.
 
 ## Skills relacionadas
 
