@@ -273,9 +273,10 @@ Não encontrei um arquivo MVP.md na raiz do projeto. Como deseja prosseguir?
      seções do template:
      - **Visão Geral do Produto**: nome do aplicativo, problema resolvido,
        público-alvo e plataformas alvo no MVP.
-     - **Autenticação, Sessão & Compliance**: métodos de login/cadastro e
+     - **Autenticação, Sessão & Compliance**: métodos de login/cadastro,
        confirmação do fluxo obrigatório de exclusão de conta (quando houver
-       criação de conta).
+       criação de conta) e modelo de monetização/IAP (`Gratuito` ou
+       `StoreKit 2`/`Play Billing`/`RevenueCat` com **Restaurar Compras**).
      - **Telas e Jornadas Principais**: tela inicial/lista principal (busca,
        filtros, Pull-to-Refresh), detalhe, criação/edição e configurações/perfil.
      - **Recursos Nativos, Offline e Backend**: nível de funcionamento offline,
@@ -283,8 +284,13 @@ Não encontrei um arquivo MVP.md na raiz do projeto. Como deseja prosseguir?
      - **Critério de Saída do MVP**: confirme ou ajuste os critérios padrão do
        template para a Milestone M01.
   3. Grave `<raiz>/MVP.md` seguindo a estrutura de
-     `.specsfy/templates/MVP-Mobile.md`, registrando apenas decisões confirmadas
-     pela pessoa (sem inventar funcionalidades).
+     `.specsfy/templates/MVP-Mobile.md` (marcando `Status do MVP` como `ready`
+     se os requisitos mínimos estiverem fechados ou `preliminary` se houver
+     lacunas), registrando apenas decisões confirmadas pela pessoa (sem
+     inventar funcionalidades). Se a pessoa também quiser definir tom de voz,
+     microcopy mobile ou identidade de loja em `BRAND.md`, ofereça o modelo
+     opcional `.specsfy/templates/BRAND-Mobile.md` (conectando eventuais cores
+     da marca ao `.specsfy/design-tokens.json` via `design_tokens.mjs check`).
   4. Ao concluir, informe que o `MVP.md` está pronto e que o próximo passo
      para gerar a milestone M01, os backlogs e as specs iniciais é executar
      `$specsfy-mvp-milestone-interviewer`.

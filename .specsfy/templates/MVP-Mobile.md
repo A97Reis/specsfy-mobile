@@ -1,5 +1,6 @@
 # MVP do Aplicativo Mobile: {{APP_NAME}}
 
+> **Status do MVP**: `preliminary` *(altere para `ready` quando os requisitos mínimos estiverem preenchidos)*
 > Copie este modelo para `MVP.md` na raiz do seu aplicativo e preencha o que se aplica antes de rodar `$specsfy-mvp-milestone-interviewer`.
 
 ## 1. Visão Geral do Produto
@@ -13,6 +14,7 @@
 ### Autenticação, Sessão & Compliance de Lojas
 - [ ] Login / Cadastro com: [E-mail/Senha | Magic Link | Google | Sign in with Apple | Biometria (FaceID/Digital)]
 - [ ] Fluxo obrigatório de **exclusão de conta** dentro do app (exigido pela Apple App Store e Google Play quando há criação de conta).
+- [ ] **Monetização / Compras no App**: [Gratuito | Assinatura / IAP (`StoreKit 2` iOS / `Google Play Billing` Android / `RevenueCat`) — incluir Paywall e botão obrigatório **Restaurar Compras** quando houver IAP]
 
 ### Telas e Jornadas Principais
 - [ ] **Tela Inicial / Lista Principal**: [O que lista? Suporta busca, filtros em `ModalBottomSheet` e `Pull-to-Refresh`?]

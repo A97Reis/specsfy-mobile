@@ -51,9 +51,11 @@ Antes de formular qualquer pergunta, leia e aplique o
    `.specsfy/templates/MVP-Mobile.md` (reaproveitando o contexto já existente
    do setup e gravando `<raiz>/MVP.md` antes de continuar para a importação), ou
    (2) gerar o modelo vazio para preenchimento manual posterior. `MVP.md` é
-   contexto declarado e não substitui o que a pessoa disser. `BRAND.md` mantém
-   linguagem, público, proposta e limites de marca coerentes nas perguntas, sem
-   ser copiado para artefatos derivados.
+   contexto declarado e não substitui o que a pessoa disser. Se `BRAND.md`
+   existir, use-o para manter linguagem, microcopy mobile, público, proposta e
+   limites de marca coerentes nas perguntas (sem copiá-lo para artefatos
+   derivados); caso não exista e a pessoa queira criar um, indique o modelo
+   opcional `.specsfy/templates/BRAND-Mobile.md`.
 3. **Triar dados sensíveis.** Aplique a mesma triagem da Inbox. Se a fonte
    tiver credencial, token, chave privada ou dado pessoal sensível, não gere a
    milestone nem reproduza o valor em mensagens.
